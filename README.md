@@ -16,7 +16,6 @@ It intentionally does not contain Android application source code.
 | Payload | Compatible models | Kernel version | Status |
 | --- | --- | --- | --- |
 | `galaxy-s25-series-2026-06-07` | Galaxy S25, S25+, S25 Edge, and S25 Ultra regional models | `6.6.98` | Device-tested |
-| `pa3q-S938NKSUEDZL7` | Galaxy S25 Ultra Korea `SM-S938N` | `6.6.127` | Device-tested |
 | `e3q-S928USQS6DZF2` | Galaxy S24 Ultra `SM-S928U1` | `6.1.145` | Device-tested |
 | `e3q-S9280ZCS6DZF2` | Galaxy S24 Ultra China `SM-S9280` | `6.1.145` | Device-tested |
 | `e2s-S926BXXUEDZDR` | Galaxy S24+ `SM-S926B` | `6.1.157` | Device-tested |
@@ -27,14 +26,15 @@ It intentionally does not contain Android application source code.
 | `q4q-F9360ZCSAIZF1` | Galaxy Z Fold4 `SM-F9360` | `5.10.236` | Device-tested |
 | `dm2q-S916BXXSAFZG1` | Galaxy S23+ `SM-S916B` | `5.15.189` | Experimental: hardware root from ADB shell; not in app feed |
 | `dm3q-S918BXXSAFZF5` | Galaxy S23 Ultra `SM-S918B` | `5.15.189` | Confirmed working: full chain through the app (Shizuku mode) incl. KernelSU late-load and granted `su` |
-
-The `pa3q-S938NKSUEDZL7` row covers `SM-S938N` on build `S938NKSUEDZL7`
-(kernel `6.6.127-android15-8-p51d15ae-abogkiS938NKSUEDZL7-4k`) with all three
-flavours: KernelSU 3.3.2, KernelSU-Next 3.4.2 and BakaSU 4.2.0-rc3.
+| `pa3q-S938NKSUEDZL7` | Galaxy S25 Ultra Korea `SM-S938N` | `6.6.127` | Device-tested |
 
 The S916B FZG1 profile is shell-only today. Its exact tracefs route works from `adb shell`, but direct app-domain execution is not supported. Root My Galaxy would need to delegate the native runner through an authorized shell bridge such as Shizuku. See [`artifacts/dm2q-S916BXXSAFZG1/README.md`](artifacts/dm2q-S916BXXSAFZG1/README.md).
 
 The S918B FZF5 profile is hardware-verified through the app's Shizuku mode (exploit, KernelSU late-load, granted `su` under enforcing). Its physical-P0 fallback also engages in unprivileged app-domain execution, but rooting without Shizuku is not yet hardware-confirmed. See [`docs/SM-S918B-S918BXXSAFZF5.md`](docs/SM-S918B-S918BXXSAFZF5.md).
+
+The `pa3q-S938NKSUEDZL7` row covers `SM-S938N` on build `S938NKSUEDZL7`
+(kernel `6.6.127-android15-8-p51d15ae-abogkiS938NKSUEDZL7-4k`) with all four
+flavours: KernelSU 3.3.2, KernelSU-Next 3.4.2, KernelSU-Next 3.5.0 and BakaSU 1.0.0.
 
 Schema version 3 keeps each exploit and KernelSU artifact once. Its flat
 `models` and `kernelVersions` arrays define runtime compatibility. See

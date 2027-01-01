@@ -12,7 +12,7 @@
       "daemon": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-generic-kdp",
         "size": 4474008,
-        "sha256": "2aa4f6af8f74cbc11505fa100039eb7a4d49455f27359dffef25feff5b1c5610",
+        "sha256": "b712fcd877c6ebb71e181207da4f196c413a96144ccd8f5f52ba53cd511ef41d",
         "version": "3.3.2"
       }
     },
@@ -26,8 +26,8 @@
       ],
       "daemon": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-rsksu-generic-kdp",
-        "size": 4798280,
-        "sha256": "a1445e9217d5629831d626e85ded4100af3296149ce0cdc3e400611b299fbe44",
+        "size": 4810528,
+        "sha256": "f54a6d0e188650127e41ddc3e77a203da85062b5f8231e61a95c16af769bd00d",
         "version": "4.2.0-rc3"
       }
     },
@@ -41,9 +41,9 @@
       ],
       "daemon": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-generic-kdp",
-        "size": 4717248,
-        "sha256": "679504dd4e104dc1a296ed4ec795b5a5f3e808c2bd345a7ecfa201b40f1dca1d",
-        "version": "3.4.2"
+        "size": 4935824,
+        "sha256": "b90fc08d3d03627bdab64f9f3199209bc089a3ecdd264e3ba6504661e1253a7f",
+        "version": "3.5.0"
       }
     },
     {
