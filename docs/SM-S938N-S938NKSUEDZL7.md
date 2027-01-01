@@ -1,0 +1,105 @@
+# SM-S938N / S938NKSUEDZL7 (pa3q) CVE-2026-98260 port
+
+This record covers the Korean Galaxy S25 Ultra firmware
+`S938NKSUEDZL7` (`SM-S938N`, KOO).
+
+## Identity
+
+```text
+model: SM-S938N
+region: KOO
+AP/PDA: S938NKSUEDZL7
+CSC: S938NOKREDZL7
+CP: S938NKSUEDZL7_CP37778394
+display build: CP2A.260605.016.S938NKSUEDZL7
+Android: 17 (SDK 37)
+security patch: 2026-12-05
+system fingerprint: samsung/pa3qksx/qssi_64:17/CP2A.260605.016/S938NKSUEDZL7:user/release-keys
+kernel release: 6.6.127-android15-8-p51d15ae-abogkiS938NKSUEDZL7-4k
+```
+
+## Kernel image
+
+```text
+boot.img size: 101122048
+boot.img SHA-256: 9686afc3ff0330250c99852c0384b9156249e13e3f7be3fa653e3247c9cb4dc0
+kernel size: 39115264
+kernel SHA-256: e4532af0ab9b36962b1c39bc5288bb664301de34dd0279ff655a590b7aa3f0af
+ARM64 Image text_offset: 0x0
+ARM64 Image size: 0x27f0000
+ARM64 Image flags: 0xa
+```
+
+The kernel is `6.6.127-android15-8-p51d15ae`, the same commit as the
+existing pa3q DZL1/DZL3/DZK6 profiles, but it is a distinct build string.
+The recovered ELF PT_LOAD base is `0xffffffc080000000`; the raw BTF blob
+is `[0x18aca6c, 0x1ecd6b6)` (6425674 bytes).
+
+## Exploit profile
+
+The full symbol and BTF derivation is recorded in
+[`../src/targets/pa3q-S938NKSUEDZL7/port-report.md`](../src/targets/pa3q-S938NKSUEDZL7/port-report.md).
+The resulting `profile.h` uses:
+
+```text
+page_offset       0xffffff7f80000000
+timer_link        0xffffffc080196acc   do_timer_create+0xa8
+cred_link         0xffffffc0800e49c8   prepare_creds+0x20
+task_alloc_link   0xffffffc0800acc74   copy_process+0xcf8
+selinux_state     0xffffffc0825a0810   enforcing at offset 0
+root_user         0xffffffc08235f220
+init_user_ns      0xffffffc08235ef90
+init_groups       0xffffffc082360780
+init_ucounts      0xffffffc082360d18
+task_struct.cred  0x820
+sizeof(task_struct) 0x12c0
+sizeof(cred)      0xb8
+sizeof(k_itimer)  0x108
+k_itimer.it       0x78
+```
+
+The EDZL7 `cred_jar_ro` KDP cache is created with object size `0xd8` and
+`SLAB_HWCACHE_ALIGN`, giving `bytes_req = 0xd8` and `bytes_alloc = 0x100`.
+The timer source therefore uses `CRED_REQ_KDP = 0xd8` and
+`CRED_ALLOC_KDP = 0x100`, not the DZL1 template's `0xd0`.
+
+The P0 table was regenerated from the EDZL7 Image at probe `0x1f0000`; it
+differs from DZL1 at slide `0x1a0000`.
+
+## Artifact
+
+```text
+path: artifacts/pa3q-S938NKSUEDZL7/cve-2026-98260-app.so
+size: 4448408 bytes
+sha256: 3b1eefcc73431dab4f7b76b79081beedd39a4df8cb44b5b7b8a942b0d542138a
+toolchain: Android NDK r29, clang 21.0.0
+```
+
+## KernelSU flavours
+
+The feed carries one entry per flavour for `SM-S938N` and the exact EDZL7
+kernel release:
+
+| Flavour | Payload id | Daemon | Size | SHA-256 |
+| --- | --- | --- | ---: | --- |
+| KernelSU 3.3.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksu` | `kernelsu/ksud-pa3q-S938NKSUEDZL7-kdp` | 3976728 | `92cc22cf0f144e39de08778c95c58e58b9b05da60db843f6fb60bd4494fcfdc1` |
+| KernelSU-Next 3.4.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-kdp` | 4283544 | `12f38a29b50a8efc508327a6733015708f3e2d6cec42f8951f91e7d9d263dbc9` |
+| BakaSU 4.2.0-rc3 | `pa3q-S938NKSUEDZL7-cve-2026-98260-rsksu` | `kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` | 4380448 | `48d01fb37d45cb83d9d2916a73e0c3aa9b8552746c9e01fd7cfd612823db8aa3` |
+
+The daemons were made by extracting the module embedded in each pa3q ZL1
+daemon, replacing the `S938BXXSEDZL1` vermagic substring with
+`S938NKSUEDZL7` (same length), and recompressing the module into the same
+asset slot. The standalone modules are in `kernelsu/` as
+`android15-6.6_kernelsu*-pa3q-S938NKSUEDZL7-kdp.ko`.
+
+Audit against the recovered EDZL7 `vmlinux` (manual-relocation modules,
+zero `__versions` entries):
+
+```text
+KernelSU:       248 undefined symbols, 0 missing from target, 0 CRC mismatches
+KernelSU-Next:  233 undefined symbols, 0 missing from target, 0 CRC mismatches
+BakaSU:         230 undefined symbols, 0 missing from target, 0 CRC mismatches
+```
+
+Offline validation passed, and the payload with all three KernelSU flavours
+is device-tested on `SM-S938N` running `S938NKSUEDZL7`.
