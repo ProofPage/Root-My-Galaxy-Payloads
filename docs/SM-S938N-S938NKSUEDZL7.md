@@ -85,7 +85,7 @@ kernel release:
 | KernelSU 3.3.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksu` | `kernelsu/ksud-pa3q-S938NKSUEDZL7-kdp` | 3976728 | `92cc22cf0f144e39de08778c95c58e58b9b05da60db843f6fb60bd4494fcfdc1` |
 | KernelSU-Next 3.5.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-kdp` | 4377384 | `3f4c5f94fd97d44bf8478d8f2a470228b80b6794ca86506dc8a2c129facc495e` |
 | KernelSU-Next 3.4.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun342` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-342-kdp` | 4283544 | `12f38a29b50a8efc508327a6733015708f3e2d6cec42f8951f91e7d9d263dbc9` |
-| BakaSU 1.0.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-rsksu` | `kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` | 4575032 | `18471e1665d12c922c890920eb61e202b8168dba9fd0c52fa680773d90914539` |
+| BakaSU 1.0.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-rsksu` | `kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` | 4575032 | `183a239b8737b53dfb94a5161619f1a2b339bb1301ccfbb3943408fc2e926861` |
 
 The KernelSU and KernelSU-Next 3.4.2 daemons were made by extracting the module embedded in each pa3q ZL1
 daemon, replacing the `S938BXXSEDZL1` vermagic substring with
