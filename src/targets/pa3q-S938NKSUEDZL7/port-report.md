@@ -192,7 +192,7 @@ published beside the exploit:
 
 - `kernelsu/ksud-pa3q-S938NKSUEDZL7-kdp` (KernelSU 3.3.2)
 - `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-kdp` (KernelSU-Next 3.4.2)
-- `kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` (BakaSU 4.2.0-rc3)
+- `kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` (BakaSU 1.0.0)
 
 Each was made from the corresponding pa3q ZL1 daemon by replacing the
 embedded module's `S938BXXSEDZL1` vermagic with `S938NKSUEDZL7` (same

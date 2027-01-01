@@ -1269,7 +1269,7 @@
     },
     {
       "payloadId": "pa3q-S938NKSUEDZL7-cve-2026-98260-rsksu",
-      "displayName": "Galaxy S25 Ultra (Korea) | S938NKSUEDZL7 | CVE-2026-98260 | BakaSU 4.2.0-rc3",
+      "displayName": "Galaxy S25 Ultra (Korea) | S938NKSUEDZL7 | CVE-2026-98260 | BakaSU 1.0.0",
       "models": ["SM-S938N"],
       "kernelVersions": ["6.6.127-android15-8-p51d15ae-abogkiS938NKSUEDZL7-4k"],
       "flavor": "resukisu",
@@ -1280,9 +1280,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/ProofPage/Root-My-Galaxy-Payloads/main/kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp",
-        "size": 4380448,
-        "sha256": "48d01fb37d45cb83d9d2916a73e0c3aa9b8552746c9e01fd7cfd612823db8aa3",
-        "version": "4.2.0-rc3"
+        "size": 4575032,
+        "sha256": "18471e1665d12c922c890920eb61e202b8168dba9fd0c52fa680773d90914539",
+        "version": "1.0.0"
       }
     },
     {
