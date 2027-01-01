@@ -83,9 +83,12 @@ kernel release:
 | Flavour | Payload id | Daemon | Size | SHA-256 |
 | --- | --- | --- | ---: | --- |
 | KernelSU 3.3.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksu` | `kernelsu/ksud-pa3q-S938NKSUEDZL7-kdp` | 3976728 | `92cc22cf0f144e39de08778c95c58e58b9b05da60db843f6fb60bd4494fcfdc1` |
+| KernelSU 3.2.5 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksu325` | `kernelsu/ksud-pa3q-S938NKSUEDZL7-325-kdp` | 3597664 | `c88a25a7423dfe37f93abb414e5be379e663e5de4ecc1d4c8fd2099f382440a1` |
 | KernelSU 3.3.1 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksu331` | `kernelsu/ksud-pa3q-S938NKSUEDZL7-331-kdp` | 3752304 | `19bd0786e1d9027479bbcc3863b070eb0d5da04a72b0fc94245a35df2ea8774f` |
 | KernelSU 3.3.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksu330` | `kernelsu/ksud-pa3q-S938NKSUEDZL7-330-kdp` | 3714792 | `973559aa41b9d498bb6fdc8877aa76ebeac36bd8d8cfd1ead528e6adc6f7f982` |
 | KernelSU-Next 3.5.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-kdp` | 4377384 | `3f4c5f94fd97d44bf8478d8f2a470228b80b6794ca86506dc8a2c129facc495e` |
+| KernelSU-Next 3.4.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun340` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-340-kdp` | 4231744 | `00f3a22dd2c3fc6b4246394f37455192a5670a52a707ebce670aa4518a4e2e75` |
+| KernelSU-Next 3.3.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun330` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-330-kdp` | 3859000 | `18cc2176793c4861a02bc3d740240b4d30d31ef7a008586972a83f8a8ee51bb9` |
 | KernelSU-Next 3.4.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun342` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-342-kdp` | 4283544 | `12f38a29b50a8efc508327a6733015708f3e2d6cec42f8951f91e7d9d263dbc9` |
 | BakaSU 1.0.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-rsksu` | `kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` | 4575032 | `183a239b8737b53dfb94a5161619f1a2b339bb1301ccfbb3943408fc2e926861` |
 
