@@ -1491,8 +1491,8 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/ProofPage/Root-My-Galaxy-Payloads/main/kernelsu/ksud-finasu-pa3q-S938NKSUEDZL7-kdp",
-        "size": 6284672,
-        "sha256": "f19828c62731d09c76533c707546cbf5c0cd54741b8c57b61a91faf75360deff",
+        "size": 6284800,
+        "sha256": "46ecdc446f2f70357c6b081e35c6aee820f1efbaa07d8f65d738f5d872f4b256",
         "version": "2.3.1"
       }
     }
