@@ -92,6 +92,7 @@ kernel release:
 | KernelSU-Next 3.4.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun342` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-342-kdp` | 4283544 | `12f38a29b50a8efc508327a6733015708f3e2d6cec42f8951f91e7d9d263dbc9` |
 | BakaSU 1.0.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-rsksu` | `kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` | 4575032 | `183a239b8737b53dfb94a5161619f1a2b339bb1301ccfbb3943408fc2e926861` |
 | FinaSU 2.3.1 | `pa3q-S938NKSUEDZL7-cve-2026-98260-finasu` | `kernelsu/ksud-finasu-pa3q-S938NKSUEDZL7-kdp` | 6284800 | `31151c05454ce1d95fe15aadbbf05b9977963eeca1bd15a6f80f760a8c2a7fde` |
+| KazeSU 1.0.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-kaze` | `kernelsu/ksud-kaze-pa3q-S938NKSUEDZL7-kdp` | 4850256 | `a2ee8124df67e75d70fe77c569c4d9b87c834a1163d23dbcb39ca07bcad8d57c` |
 
 FinaSU 2.3.1 is a fresh build from LyraVoid/FinaSU `v2.3.1`
 (`2348cf05`) with `kernelsu/patches/FinaSU-v2.3.1-samsung-kdp-rkp-defex.patch`
@@ -105,6 +106,21 @@ signing certificate (the DER of the v2 signature block of
 `FinaSU_v2.3.1_33499-release.apk`, size 716 bytes), without which the kernel
 does not recognise the installed FinaSU manager, never installs its driver fd,
 and the manager reports "not installed".
+
+KazeSU 1.0.2 is a fresh build from KazeSU/KazeSU `v1.0.2`
+(`6b9209f5`, a SukiSU Nova-derived tree) with
+`kernelsu/patches/KazeSU-v1.0.2-samsung-kdp-rkp-defex.patch` applied (the Samsung
+KDP/RKP/DEFEX delta reworked for that tree: KDP/DEFEX compat sources, KDP cred
+release in tp_marker, the RKP kretprobe/kprobe fallbacks in syscall_hook_manager
+with ksu_handle_setresuid(old, new), int-returning ksu_syscall_table_hook that
+leaves the dispatcher disabled and the sys_enter tracepoint unarmed on refusal,
+and the selinux_hide kprobe routes for write_op/status-open/setprocattr), the
+module built with the EDZL7 kernel release header substituted (BTF included,
+265 undefined symbols audited against the EDZL7 vmlinux, zero missing; KazeSU
+version 35418 = 30000 + commits + 996) and embedded in its ksud
+(`1.0.2 (uapi: 7)`). KazeSU's Kbuild already pins its manager certificate
+(0x51c / `d91ed440…` for `com.kazesu.manager`) so no signature arguments are
+passed. The pair is compiled and symbol-audited against the EDZL7 vmlinux.
 
 The KernelSU and KernelSU-Next 3.4.2 daemons were made by extracting the module embedded in each pa3q ZL1
 daemon, replacing the `S938BXXSEDZL1` vermagic substring with

@@ -40,7 +40,7 @@ import subprocess
 import sys
 
 # The suffix every file this flavour publishes carries, so two flavours can serve one target.
-SUFFIX = {"kernelsu": "", "kernelsu-next": "-next", "resukisu": "-rsksu"}
+SUFFIX = {"kernelsu": "", "kernelsu-next": "-next", "resukisu": "-rsksu", "finasu": "-finasu", "kaze": "-kaze"}
 
 
 def suffix(flavor: str) -> str:
@@ -310,7 +310,7 @@ def self_test() -> int:
         check("nothing is published without a run to publish from",
               not commit(repo, [], run=recording()))
 
-        check("the suffix table covers every flavour", set(SUFFIX) == {"kernelsu", "kernelsu-next", "resukisu"})
+        check("the suffix table covers every flavour", set(SUFFIX) == {"kernelsu", "kernelsu-next", "resukisu", "finasu", "kaze"})
 
     if failures:
         print("self-test: FAIL")

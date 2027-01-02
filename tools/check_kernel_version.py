@@ -53,6 +53,7 @@ FLAVOURS: dict[str, tuple[str, int]] = {
     "kernelsu-next-test": ("KernelSU-Next", 0),
     "resukisu": ("ReSukiSU", 700),
     "finasu": ("KernelSU", 0),
+    "kaze": ("KazeSU", 996),
 }
 
 # `MULTILINE`, because a build log is read whole and every line of it is a candidate: this is also
@@ -63,7 +64,7 @@ FLAVOURS: dict[str, tuple[str, int]] = {
 # `version:` is the other two's, so both are read. `version name:` matches neither, deliberately: it
 # carries the tag and the commit, not the number this checks.
 REPORTED = re.compile(
-    r"-- (?P<project>KernelSU(?:-Next)?|ReSukiSU) version(?: code)?: (?P<version>[0-9]+)[ \t]*\r?$",
+    r"-- (?P<project>KernelSU(?:-Next)?|ReSukiSU|KazeSU) version(?: code)?: (?P<version>[0-9]+)(?:[ \t]+\[[^\]]*\])?[ \t]*\r?$",
     re.MULTILINE,
 )
 FALLBACK = re.compile(
@@ -153,6 +154,7 @@ def self_test() -> int:
         "kernelsu": ("-- KernelSU version: 33294", "KernelSU", 33294),
         "kernelsu-next": ("-- KernelSU-Next version: 33294", "KernelSU-Next", 33294),
         "resukisu": ("-- ReSukiSU version code: 35144", "ReSukiSU", 35144),
+        "kaze": ("-- KazeSU version: 35418 [v1.0.2-6b9209f5@main]", "KazeSU", 35418),
     }
     failures = 0
     for flavour, (line, project, version) in lines.items():

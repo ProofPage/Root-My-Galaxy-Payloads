@@ -34,9 +34,9 @@ The S918B FZF5 profile is hardware-verified through the app's Shizuku mode (expl
 
 The `pa3q-S938NKSUEDZL7` row covers `SM-S938N` on build `S938NKSUEDZL7`
 (kernel `6.6.127-android15-8-p51d15ae-abogkiS938NKSUEDZL7-4k`) with the
-KernelSU, KernelSU-Next, BakaSU and FinaSU flavours: KernelSU 3.2.5, 3.3.0,
-3.3.1 and 3.3.2; KernelSU-Next 3.3.0, 3.4.0, 3.4.2 and 3.5.0; BakaSU 1.0.0,
-and FinaSU 2.3.1.
+KernelSU, KernelSU-Next, BakaSU, FinaSU and KazeSU flavours: KernelSU 3.2.5,
+3.3.0, 3.3.1 and 3.3.2; KernelSU-Next 3.3.0, 3.4.0, 3.4.2 and 3.5.0; BakaSU
+1.0.0; FinaSU 2.3.1; and KazeSU 1.0.2.
 
 Schema version 3 keeps each exploit and KernelSU artifact once. Its flat
 `models` and `kernelVersions` arrays define runtime compatibility. See

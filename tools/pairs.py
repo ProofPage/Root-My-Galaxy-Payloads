@@ -74,12 +74,12 @@ DAEMON_VERSION = re.compile(
 # `test` line: the same project, the same manifest and the same manager, a different tree - it ships the
 # Samsung delta itself, so its builds take no patch of ours. It is a flavour rather than a rebuild under
 # `-next` because the two have to be servable side by side, and a feed entry names one artifact.
-FLAVOURS = {"": "kernelsu", "-next": "kernelsu-next", "-next-test": "kernelsu-next-test", "-rsksu": "resukisu", "-finasu": "finasu"}
+FLAVOURS = {"": "kernelsu", "-next": "kernelsu-next", "-next-test": "kernelsu-next-test", "-rsksu": "resukisu", "-finasu": "finasu", "-kaze": "kaze"}
 # The other direction: the prefix a payload id carries for each flavour, which is what `VERSIONED_ID`
 # above reads back. The two live together because they are one table written both ways, and a prefix
 # invented on the writing side - where a new flavour's entry is created - would be an id this file no
 # longer recovers the pair from, silently: the entry would simply stop being rebuildable.
-ID_PREFIXES = {"kernelsu": "ksu", "kernelsu-next": "ksun", "resukisu": "rsksu", "finasu": "finasu"}
+ID_PREFIXES = {"kernelsu": "ksu", "kernelsu-next": "ksun", "resukisu": "rsksu", "finasu": "finasu", "kaze": "kaze"}
 # `S938USQSCCZF9`: the build id in a payload id or a target id.
 BUILD_ID = re.compile(r"^[a-z0-9]+-[A-Z][A-Z0-9]{6,}$")
 

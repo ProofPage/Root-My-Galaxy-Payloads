@@ -35,6 +35,7 @@ The feed also carries all three KernelSU flavours for this release:
 | KernelSU-Next 3.4.2 | `ksud-next-pa3q-S938NKSUEDZL7-342-kdp` | 4283544 | `12f38a29b50a8efc508327a6733015708f3e2d6cec42f8951f91e7d9d263dbc9` |
 | BakaSU 1.0.0 | `ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` | 4575032 | `183a239b8737b53dfb94a5161619f1a2b339bb1301ccfbb3943408fc2e926861` |
 | FinaSU 2.3.1 | `ksud-finasu-pa3q-S938NKSUEDZL7-kdp` | 6284800 | `31151c05454ce1d95fe15aadbbf05b9977963eeca1bd15a6f80f760a8c2a7fde` |
+| KazeSU 1.0.2 | `ksud-kaze-pa3q-S938NKSUEDZL7-kdp` | 4850256 | `a2ee8124df67e75d70fe77c569c4d9b87c834a1163d23dbcb39ca07bcad8d57c` |
 
 The KernelSU 3.3.2 and KernelSU-Next 3.4.2 daemons are the existing pa3q ZL1 builds with their
 embedded module's vermagic changed from `S938BXXSEDZL1` to `S938NKSUEDZL7`;
