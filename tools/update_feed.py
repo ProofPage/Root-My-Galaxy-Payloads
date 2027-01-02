@@ -53,7 +53,7 @@ from pairs import DAEMON, FLAVOURS, ID_PREFIXES, VERSIONED_ID, version_code  # n
 
 # What a flavour is called where a person reads it. Only used to label an entry that is being
 # created - a republished one is retitled, never renamed.
-FLAVOUR_LABELS = {"kernelsu": "KernelSU", "kernelsu-next": "KernelSU-Next", "resukisu": "ReSukiSU"}
+FLAVOUR_LABELS = {"kernelsu": "KernelSU", "kernelsu-next": "KernelSU-Next", "resukisu": "ReSukiSU", "finasu": "FinaSU"}
 
 
 def _suffix_of(payload_id: str) -> tuple[str, str] | None:

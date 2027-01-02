@@ -52,6 +52,7 @@ FLAVOURS: dict[str, tuple[str, int]] = {
     "kernelsu-next": ("KernelSU-Next", 0),
     "kernelsu-next-test": ("KernelSU-Next", 0),
     "resukisu": ("ReSukiSU", 700),
+    "finasu": ("KernelSU", 0),
 }
 
 # `MULTILINE`, because a build log is read whole and every line of it is a candidate: this is also

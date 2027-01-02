@@ -33,8 +33,10 @@ The S916B FZG1 profile is shell-only today. Its exact tracefs route works from `
 The S918B FZF5 profile is hardware-verified through the app's Shizuku mode (exploit, KernelSU late-load, granted `su` under enforcing). Its physical-P0 fallback also engages in unprivileged app-domain execution, but rooting without Shizuku is not yet hardware-confirmed. See [`docs/SM-S918B-S918BXXSAFZF5.md`](docs/SM-S918B-S918BXXSAFZF5.md).
 
 The `pa3q-S938NKSUEDZL7` row covers `SM-S938N` on build `S938NKSUEDZL7`
-(kernel `6.6.127-android15-8-p51d15ae-abogkiS938NKSUEDZL7-4k`) with all four
-flavours: KernelSU 3.3.2, KernelSU-Next 3.4.2, KernelSU-Next 3.5.0 and BakaSU 1.0.0.
+(kernel `6.6.127-android15-8-p51d15ae-abogkiS938NKSUEDZL7-4k`) with the
+KernelSU, KernelSU-Next, BakaSU and FinaSU flavours: KernelSU 3.2.5, 3.3.0,
+3.3.1 and 3.3.2; KernelSU-Next 3.3.0, 3.4.0, 3.4.2 and 3.5.0; BakaSU 1.0.0,
+and FinaSU 2.3.1.
 
 Schema version 3 keeps each exploit and KernelSU artifact once. Its flat
 `models` and `kernelVersions` arrays define runtime compatibility. See

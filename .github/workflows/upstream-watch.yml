@@ -97,6 +97,7 @@ jobs:
               kernelsu) echo tiann/KernelSU ;;
               kernelsu-next) echo KernelSU-Next/KernelSU-Next ;;
               resukisu) echo Baka-SU/BakaSU ;;
+              finasu) echo LyraVoid/FinaSU ;;
             esac
           }
           flavour_name() {
@@ -104,10 +105,11 @@ jobs:
               kernelsu) echo KernelSU ;;
               kernelsu-next) echo KernelSU-Next ;;
               resukisu) echo ReSukiSU ;;
+              finasu) echo FinaSU ;;
             esac
           }
 
-          for flavor in kernelsu kernelsu-next resukisu; do
+          for flavor in kernelsu kernelsu-next resukisu finasu; do
             if [ -n "$ONLY" ] && [ "$ONLY" != "$flavor" ]; then continue; fi
             repo=$(flavour_repo "$flavor")
             name=$(flavour_name "$flavor")
