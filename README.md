@@ -1,17 +1,21 @@
 # Root My Galaxy Payloads
 
 This repository contains the device-specific native side of
-[Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy):
+[Root My Galaxy](https://github.com/BuSung-dev/Root-My-Galaxy), plus the
+KernelSU-family late-load builds and the support feed consumed by the app and
+its fork, [Root My Galaxy Next](https://github.com/ProofPage/Root-My-Galaxy-Next).
 
 - exact firmware profiles and offsets;
-- the app-domain CVE-2026-43499 exploit source and compiled payload;
+- the app-domain CVE-2026-43499 and CVE-2026-98260 exploit sources and compiled payloads;
 - the app bootstrap helper source;
-- the verified KernelSU late-load build artifacts;
-- the support feed consumed by the application.
+- verified KernelSU / KernelSU-Next / ReSukiSU (BakaSU) / FinaSU / KazeSU
+  late-load module + daemon pairs, with the Samsung KDP/RKP/DEFEX patches they
+  were built with;
+- the support feed consumed by the application (`support/targets-v3.json`).
 
 It intentionally does not contain Android application source code.
 
-## Supported payloads
+## Supported payloads (CVE-2026-43499 era)
 
 | Payload | Compatible models | Kernel version | Status |
 | --- | --- | --- | --- |
@@ -32,14 +36,48 @@ The S916B FZG1 profile is shell-only today. Its exact tracefs route works from `
 
 The S918B FZF5 profile is hardware-verified through the app's Shizuku mode (exploit, KernelSU late-load, granted `su` under enforcing). Its physical-P0 fallback also engages in unprivileged app-domain execution, but rooting without Shizuku is not yet hardware-confirmed. See [`docs/SM-S918B-S918BXXSAFZF5.md`](docs/SM-S918B-S918BXXSAFZF5.md).
 
+## KernelSU-family flavours
+
+The feed names a `flavor` per payload and the app offers the manager of that
+flavour. One device can be served by several flavours side by side.
+
+| Flavour id | Project | Artifact suffix | Version arithmetic |
+| --- | --- | --- | --- |
+| `kernelsu` (default) | [tiann/KernelSU](https://github.com/tiann/KernelSU) | none | `30000 + commits` |
+| `kernelsu-next` | [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | `-next` | `30000 + commits` |
+| `kernelsu-next-test` | KernelSU-Next `test` branch | `-next-test` | `30000 + commits` |
+| `resukisu` | [Baka-SU/BakaSU](https://github.com/Baka-SU/BakaSU) | `-rsksu` | `30700 + commits` |
+| `finasu` | [LyraVoid/FinaSU](https://github.com/LyraVoid/FinaSU) | `-finasu` | `30000 + commits` |
+| `kaze` | [KazeSU/KazeSU](https://github.com/KazeSU/KazeSU) | `-kaze` | `30996 + commits` |
+
+Every flavour is built with the Samsung KDP / RKP / DEFEX patch kept in
+[`kernelsu/patches/`](kernelsu/patches/) for its tree, because Samsung's RKP
+refuses the syscall-table write and the module has to reach `setresuid` and the
+su-compatibility syscalls through kretprobes/kprobes instead. The flavour tables
+live in `tools/pairs.py`, `tools/update_feed.py`, `tools/check_kernel_version.py`,
+`tools/publish_pairs.py`, `.github/workflows/ksu-build.yml` and
+`.github/workflows/upstream-watch.yml`; `kernelsu/README.md` lists every build.
+
+## Korean Galaxy S25 Ultra (`pa3q-S938NKSUEDZL7`)
+
 The `pa3q-S938NKSUEDZL7` row covers `SM-S938N` on build `S938NKSUEDZL7`
 (kernel `6.6.127-android15-8-p51d15ae-abogkiS938NKSUEDZL7-4k`) with the
-KernelSU, KernelSU-Next, BakaSU, FinaSU and KazeSU flavours: KernelSU 3.2.5,
-3.3.0, 3.3.1 and 3.3.2; KernelSU-Next 3.3.0, 3.4.0, 3.4.2 and 3.5.0; BakaSU
-1.0.0; FinaSU 2.3.1; and KazeSU 1.0.2.
+KernelSU, KernelSU-Next, BakaSU, FinaSU and KazeSU flavours:
+
+- KernelSU 3.2.5, 3.3.0, 3.3.1 and 3.3.2
+- KernelSU-Next 3.3.0, 3.4.0, 3.4.2 and 3.5.0
+- BakaSU (ReSukiSU) 1.0.0
+- FinaSU 2.3.1
+- KazeSU 1.0.2
+
+The CVE-2026-98260 exploit is shared by every entry. The build notes, manifest
+signature details (FinaSU pins its release certificate; KazeSU pins its own by
+default) and symbol audits are in
+[`docs/SM-S938N-S938NKSUEDZL7.md`](docs/SM-S938N-S938NKSUEDZL7.md).
 
 Schema version 3 keeps each exploit and KernelSU artifact once. Its flat
-`models` and `kernelVersions` arrays define runtime compatibility. See
+`models` and `kernelVersions` arrays define runtime compatibility, and `flavor`
+selects the manager the app downloads. See
 [`support/README.md`](support/README.md) for the matching rules.
 
 The port is based on the exploit source published at
@@ -47,10 +85,12 @@ The port is based on the exploit source published at
 
 ## Feed delivery
 
-Root My Galaxy resolves the payload repository's current commit first and
+The app resolves the payload repository's current commit first and
 fetches `support/targets-v3.json` and every artifact from that immutable
-commit. Per-artifact SHA-256 fields and manifest signatures are not part of
-schema version 3. `targets-v2.json` is retained for released 0.2.3 clients.
+commit. Per-artifact SHA-256 fields are part of schema version 3 and are
+verified; manifest signatures are not. `targets-v2.json` is retained for
+released 0.2.3 clients. `support/susfs-v1.json` carries the SUSFS hiding tier
+and `support/kernelsu-generic.json` the generic daemons.
 
 ## Build
 

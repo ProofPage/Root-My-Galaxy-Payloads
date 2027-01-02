@@ -440,7 +440,7 @@ My Galaxy can parse it before publishing. The minimal fields are documented in
 [`../support/README.md`](../support/README.md).
 
 A flavour is not a separate port. Reaching a device with a second KernelSU is the same publish run
-with `flavor=kernelsu-next` (or `resukisu`) and `target_id` left as the target already in the feed:
+with `flavor=kernelsu-next` (or `resukisu`, `finasu`, `kaze`) and `target_id` left as the target already in the feed:
 the pair is built from that flavour's patch, and the publish step adds the entry beside the one the
 device already has, copying its model list, kernel versions and exploit. That entry is also what
 makes the pair rebuildable, so `upstream-watch.yml` maintains the new flavour from then on without

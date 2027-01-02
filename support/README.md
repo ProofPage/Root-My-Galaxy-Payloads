@@ -23,8 +23,8 @@ manager of the KernelSU a run will actually stage - the daemon and the manager h
 release - and falls back to the flavour's own release for an entry that declares none.
 
 An entry may also declare `flavor`: which project's KernelSU its `kernelsu` artifact is, one of
-`kernelsu`, `kernelsu-next` or `resukisu`. The app compares it against the three projects it knows
-and offers that flavour's manager; an entry that declares none is the plain `kernelsu` one, which is
+`kernelsu`, `kernelsu-next`, `kernelsu-next-test`, `resukisu`, `finasu` or `kaze`. The app compares
+it against the flavours it knows and offers that flavour's manager; an entry that declares none is the plain `kernelsu` one, which is
 what every entry written before flavours existed is. One device can be served by several flavours at
 once - the app shows them as a row of chips to choose between - so the two entries differ in this
 field and in the artifact they name, and nothing else. `tools/update_feed.py --create` writes one
@@ -127,8 +127,8 @@ Those KMI sets are not a preference. The stable and legacy sources fail to build
 errors in `sus_mount.c`: `struct mnt_namespace` has no `ns_lock` and no `list`, and `MNT_CURSOR` is
 gone), which is why upstream's own stable workflow refuses to add those two KMIs - so a device on
 Android 16 or 17 has exactly one variant to load. A variant is not a flavour: one module serves
-KernelSU, KernelSU-Next and ReSukiSU alike, and nothing in this feed chooses between the variants for
-a device.
+KernelSU, KernelSU-Next, ReSukiSU, FinaSU and KazeSU alike, and nothing in this feed chooses between
+the variants for a device.
 
 Why a third file: susfs is not in the KernelSU module this repository publishes - a built
 `kernelsu-next-*.ko` has no `susfs` string in it at all - so on these devices it can only arrive as a

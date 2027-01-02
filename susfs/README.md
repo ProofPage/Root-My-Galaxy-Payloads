@@ -25,7 +25,7 @@ The KMI sets differ for a measured reason: the stable and legacy sources do not 
 (`sus_mount.c` fails on `struct mnt_namespace`, which has no `ns_lock` and no `list` there, and
 `MNT_CURSOR` is gone), so an Android 16 or 17 device has exactly one variant to load.
 
-A variant is **not** a flavour. One module serves KernelSU, KernelSU-Next and ReSukiSU alike; what
+A variant is **not** a flavour. One module serves KernelSU, KernelSU-Next, ReSukiSU, FinaSU and KazeSU alike; what
 differs is which implementation of susfs the phone loads.
 
 ## Provenance
