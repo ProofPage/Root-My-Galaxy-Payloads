@@ -85,7 +85,7 @@ index d18860f1..6a668b41 100644
  endmenu
 diff --git a/kernel/compat/samsung_defex.c b/kernel/compat/samsung_defex.c
 new file mode 100644
-index 00000000..a73ac302
+index 00000000..3056d1e1
 --- /dev/null
 +++ b/kernel/compat/samsung_defex.c
 @@ -0,0 +1,124 @@
@@ -186,7 +186,7 @@ index 00000000..a73ac302
 +#endif
 +}
 +
-+void ksu_samsung_defex_sync_current(void)
++void __nocfi ksu_samsung_defex_sync_current(void)
 +{
 +#ifdef CONFIG_KSU_SAMSUNG_DEFEX
 +    const struct cred *cred = current_cred();
@@ -229,7 +229,7 @@ index 00000000..f635af65
 +#endif
 diff --git a/kernel/compat/samsung_kdp.c b/kernel/compat/samsung_kdp.c
 new file mode 100644
-index 00000000..2104f2e9
+index 00000000..02f4cf0f
 --- /dev/null
 +++ b/kernel/compat/samsung_kdp.c
 @@ -0,0 +1,210 @@
@@ -293,7 +293,7 @@ index 00000000..2104f2e9
 +static dec_rlimit_ucounts_t dec_rlimit_ucounts_fn;
 +#endif
 +
-+static void samsung_kdp_commit_worker(struct work_struct *work)
++static void __nocfi samsung_kdp_commit_worker(struct work_struct *work)
 +{
 +    struct samsung_kdp_commit_work *commit_work = container_of(work, struct samsung_kdp_commit_work, work);
 +    struct task_struct *target = commit_work->target;
@@ -355,7 +355,7 @@ index 00000000..2104f2e9
 +}
 +#endif
 +
-+void ksu_samsung_kdp_put_cred(const struct cred *cred)
++void __nocfi ksu_samsung_kdp_put_cred(const struct cred *cred)
 +{
 +#ifdef CONFIG_KSU_SAMSUNG_KDP
 +    struct cred *mutable_cred = (struct cred *)cred;
@@ -971,7 +971,7 @@ index d4921bf9..5088b344 100644
  // Restore syscall_table[@nr] to its original value recorded by
  // ksu_syscall_table_hook(), and remove the entry from the tracking list.
 diff --git a/kernel/hook/syscall_hook_manager.c b/kernel/hook/syscall_hook_manager.c
-index c11eb9d4..aaa3ea07 100644
+index c11eb9d4..2d9e3f96 100644
 --- a/kernel/hook/syscall_hook_manager.c
 +++ b/kernel/hook/syscall_hook_manager.c
 @@ -5,6 +5,7 @@
@@ -982,7 +982,7 @@ index c11eb9d4..aaa3ea07 100644
  #include <trace/events/syscalls.h>
  
  #include <linux/version.h>
-@@ -19,6 +20,315 @@
+@@ -19,6 +20,358 @@
  #include "hook/setuid_hook.h"
  #include "hook/syscall_hook.h"
  #include "hook/syscall_event_bridge.h"
@@ -1026,6 +1026,18 @@ index c11eb9d4..aaa3ea07 100644
 +
 +    syscall_regs->syscallno = SAMSUNG_SUCOMPAT_BYPASS_NR;
 +    ret = ksu_hook_execve(__NR_execve, regs);
++    syscall_regs->syscallno = syscall_nr;
++    return ret;
++}
++
++static long __nocfi samsung_sucompat_execveat(const struct pt_regs *regs)
++{
++    struct pt_regs *syscall_regs = (struct pt_regs *)regs;
++    int syscall_nr = syscall_regs->syscallno;
++    long ret;
++
++    syscall_regs->syscallno = SAMSUNG_SUCOMPAT_BYPASS_NR;
++    ret = ksu_hook_execveat(__NR_execveat, regs);
 +    syscall_regs->syscallno = syscall_nr;
 +    return ret;
 +}
@@ -1087,6 +1099,15 @@ index c11eb9d4..aaa3ea07 100644
 +    return 1;
 +}
 +
++static int samsung_sucompat_execveat_pre_handler(struct kprobe *probe, struct pt_regs *regs)
++{
++    if (!samsung_sucompat_should_redirect(__NR_execveat))
++        return 0;
++
++    instruction_pointer_set(regs, (unsigned long)samsung_sucompat_execveat);
++    return 1;
++}
++
 +static int samsung_sucompat_newfstatat_pre_handler(struct kprobe *probe, struct pt_regs *regs)
 +{
 +    if (!samsung_sucompat_should_redirect(__NR_newfstatat))
@@ -1127,6 +1148,10 @@ index c11eb9d4..aaa3ea07 100644
 +    .pre_handler = samsung_sucompat_execve_pre_handler,
 +};
 +
++static struct kprobe samsung_sucompat_execveat_kprobe = {
++    .pre_handler = samsung_sucompat_execveat_pre_handler,
++};
++
 +static struct kprobe samsung_sucompat_newfstatat_kprobe = {
 +    .pre_handler = samsung_sucompat_newfstatat_pre_handler,
 +};
@@ -1152,6 +1177,8 @@ index c11eb9d4..aaa3ea07 100644
 +
 +    samsung_sucompat_execve_kprobe.addr =
 +        (kprobe_opcode_t *)READ_ONCE(ksu_syscall_table[__NR_execve]);
++    samsung_sucompat_execveat_kprobe.addr =
++        (kprobe_opcode_t *)READ_ONCE(ksu_syscall_table[__NR_execveat]);
 +    samsung_sucompat_newfstatat_kprobe.addr =
 +        (kprobe_opcode_t *)READ_ONCE(ksu_syscall_table[__NR_newfstatat]);
 +    samsung_sucompat_faccessat_kprobe.addr =
@@ -1169,9 +1196,13 @@ index c11eb9d4..aaa3ea07 100644
 +        // unwind path below.
 +        return ret;
 +
-+    ret = register_kprobe(&samsung_sucompat_newfstatat_kprobe);
++    ret = register_kprobe(&samsung_sucompat_execveat_kprobe);
 +    if (ret)
 +        goto unregister_execve;
++
++    ret = register_kprobe(&samsung_sucompat_newfstatat_kprobe);
++    if (ret)
++        goto unregister_execveat;
 +
 +    ret = register_kprobe(&samsung_sucompat_faccessat_kprobe);
 +    if (ret)
@@ -1195,6 +1226,8 @@ index c11eb9d4..aaa3ea07 100644
 +    unregister_kprobe(&samsung_sucompat_faccessat_kprobe);
 +unregister_newfstatat:
 +    unregister_kprobe(&samsung_sucompat_newfstatat_kprobe);
++unregister_execveat:
++    unregister_kprobe(&samsung_sucompat_execveat_kprobe);
 +unregister_execve:
 +    unregister_kprobe(&samsung_sucompat_execve_kprobe);
 +    // `ksu_sucompat_exit` is not called on any of these paths, and cannot be: this tree marks it
@@ -1215,6 +1248,7 @@ index c11eb9d4..aaa3ea07 100644
 +    unregister_kprobe(&samsung_sucompat_statx_kprobe);
 +    unregister_kprobe(&samsung_sucompat_faccessat_kprobe);
 +    unregister_kprobe(&samsung_sucompat_newfstatat_kprobe);
++    unregister_kprobe(&samsung_sucompat_execveat_kprobe);
 +    unregister_kprobe(&samsung_sucompat_execve_kprobe);
 +    samsung_sucompat_kprobes_registered = false;
 +    ksu_sucompat_exit();
@@ -1263,8 +1297,11 @@ index c11eb9d4..aaa3ea07 100644
 +    return 0;
 +}
 +
++// The kretprobe is aimed at the syscall table's own entry rather than at the
++// `__arm64_sys_setresuid` symbol name: the table entry is what the syscall
++// actually calls, whether or not that name exists in this kernel's kallsyms or
++// is an alias.
 +static struct kretprobe setresuid_kretprobe = {
-+    .kp.symbol_name = "__arm64_sys_setresuid",
 +    .entry_handler = setresuid_entry_handler,
 +    .handler = setresuid_return_handler,
 +    .data_size = sizeof(uid_t),
@@ -1272,7 +1309,13 @@ index c11eb9d4..aaa3ea07 100644
 +
 +static int samsung_setresuid_hook_init(void)
 +{
-+    int ret = register_kretprobe(&setresuid_kretprobe);
++    int ret;
++
++    if (!ksu_syscall_table)
++        return -ENOENT;
++    setresuid_kretprobe.kp.addr =
++        (kprobe_opcode_t *)READ_ONCE(ksu_syscall_table[__NR_setresuid]);
++    ret = register_kretprobe(&setresuid_kretprobe);
 +
 +    if (ret) {
 +        pr_err("hook_manager: Samsung setresuid kretprobe failed: %d\n", ret);
@@ -1298,7 +1341,7 @@ index c11eb9d4..aaa3ea07 100644
  #if defined(__riscv)
  #include "hook/riscv64/syscall_regs.h"
  #endif
-@@ -130,6 +440,31 @@ void __init ksu_syscall_hook_manager_init(void)
+@@ -130,6 +483,31 @@ void __init ksu_syscall_hook_manager_init(void)
      int ret;
      pr_info("hook_manager: ksu_hook_manager_init called\n");
  
@@ -1330,7 +1373,7 @@ index c11eb9d4..aaa3ea07 100644
  #ifdef CONFIG_KRETPROBES
      syscall_regfunc_rp = init_kretprobe("syscall_regfunc", syscall_regfunc_handler);
      syscall_unregfunc_rp = init_kretprobe("syscall_unregfunc", syscall_unregfunc_handler);
-@@ -161,6 +496,23 @@ void __init ksu_syscall_hook_manager_init(void)
+@@ -161,6 +539,23 @@ void __init ksu_syscall_hook_manager_init(void)
  void __exit ksu_syscall_hook_manager_exit(void)
  {
      pr_info("hook_manager: ksu_hook_manager_exit called\n");
