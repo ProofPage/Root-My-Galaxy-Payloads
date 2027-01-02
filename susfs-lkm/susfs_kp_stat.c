@@ -74,7 +74,17 @@
 #include <asm/syscall.h>
 #include <asm/unistd.h>	/* __NR_newfstatat, __NR_fstat, __NR_statx, __NR_getdents64 */
 
+/* The version header moved from susfs.h to susfs_core.h in the 2.3.x tree split; the two
+ * workflows build against different pins, so take whichever this tree carries. */
+#if defined(__has_include)
+#if __has_include("susfs_core.h")
 #include "susfs_core.h"
+#else
+#include "susfs.h"
+#endif
+#else
+#include "susfs.h"
+#endif
 #include "susfs_log.h"
 
 /*
