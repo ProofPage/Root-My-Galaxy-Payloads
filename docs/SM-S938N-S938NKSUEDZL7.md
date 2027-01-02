@@ -91,18 +91,18 @@ kernel release:
 | KernelSU-Next 3.3.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun330` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-330-kdp` | 3859000 | `18cc2176793c4861a02bc3d740240b4d30d31ef7a008586972a83f8a8ee51bb9` |
 | KernelSU-Next 3.4.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-ksun342` | `kernelsu/ksud-next-pa3q-S938NKSUEDZL7-342-kdp` | 4283544 | `12f38a29b50a8efc508327a6733015708f3e2d6cec42f8951f91e7d9d263dbc9` |
 | BakaSU 1.0.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-rsksu` | `kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` | 4575032 | `183a239b8737b53dfb94a5161619f1a2b339bb1301ccfbb3943408fc2e926861` |
-| FinaSU 2.3.1 | `pa3q-S938NKSUEDZL7-cve-2026-98260-finasu` | `kernelsu/ksud-finasu-pa3q-S938NKSUEDZL7-kdp` | 6284800 | `46ecdc446f2f70357c6b081e35c6aee820f1efbaa07d8f65d738f5d872f4b256` |
+| FinaSU 2.3.1 | `pa3q-S938NKSUEDZL7-cve-2026-98260-finasu` | `kernelsu/ksud-finasu-pa3q-S938NKSUEDZL7-kdp` | 6284800 | `31151c05454ce1d95fe15aadbbf05b9977963eeca1bd15a6f80f760a8c2a7fde` |
 
 FinaSU 2.3.1 is a fresh build from LyraVoid/FinaSU `v2.3.1`
 (`2348cf05`) with `kernelsu/patches/FinaSU-v2.3.1-samsung-kdp-rkp-defex.patch`
 applied (the Samsung KDP/RKP/DEFEX delta), the module built with the EDZL7
 kernel release header substituted (BTF included, 274 undefined symbols audited
 against the EDZL7 vmlinux, zero missing) and embedded in its ksud
-(`2.3.1 (uapi: 7)`). The module is built with `KSU_EXPECTED_SIZE2=0x108`,
-`KSU_EXPECTED_HASH2=f49c4415c1bbf63c16c8ca8b1a719b218f65daeb5684ea096bcedf5337d24002`
+(`2.3.1 (uapi: 7)`). The module is built with `KSU_EXPECTED_SIZE2=0x2cc`,
+`KSU_EXPECTED_HASH2=2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458`
 and `KSU_SECOND_SIGNATURE_RELEASE=1`: that is the FinaSU manager's release
 signing certificate (the DER of the v2 signature block of
-`FinaSU_v2.3.1_33499-release.apk`, size 264 bytes), without which the kernel
+`FinaSU_v2.3.1_33499-release.apk`, size 716 bytes), without which the kernel
 does not recognise the installed FinaSU manager, never installs its driver fd,
 and the manager reports "not installed".
 
