@@ -201,22 +201,26 @@ jobs:
           # Checked before the build, because the feed's `version` is read out of the binary: a run
           # that pinned one commit and recorded another's release would publish an entry whose own
           # artifact disagrees with it, which is what `tools/susfs_feed.py --check` refuses.
+          # Upstream moved the constant: it lived in kernel/susfs.h, and is in kernel/susfs_core.h
+          # since the 2.3.x tree was split. Find the header that carries it rather than naming a
+          # file, so a layout move does not read as a missing version.
+          VERSION_HEADER="$(grep -rl --include='*.h' -F "SUSFS_LKM_VERSION" susfs-src/kernel | head -n 1 || true)"
           if [ -z "$VARIANT_VERSION" ]; then
             # The legacy line carries no version string at all, and a variant that recorded one
             # anyway would be publishing a claim its own binary cannot answer.
-            if grep -q "SUSFS_LKM_VERSION" susfs-src/kernel/susfs.h; then
+            if [ -n "$VERSION_HEADER" ]; then
               echo "::error::this variant carries SUSFS_LKM_VERSION but records no version; set it in SUSFS_VERSIONS"
-              grep -n "SUSFS_LKM_VERSION" susfs-src/kernel/susfs.h || true
+              grep -n "SUSFS_LKM_VERSION" "$VERSION_HEADER" || true
               exit 1
             fi
             echo "no release string in this line, as recorded"
           else
-            grep -q "SUSFS_LKM_VERSION \"$VARIANT_VERSION\"" susfs-src/kernel/susfs.h || {
-              echo "::error::susfs-src/kernel/susfs.h does not carry SUSFS_LKM_VERSION \"$VARIANT_VERSION\"; bump SUSFS_VERSIONS with the pin."
-              grep -n "SUSFS_LKM_VERSION" susfs-src/kernel/susfs.h || true
+            if [ -z "$VERSION_HEADER" ] || ! grep -q "SUSFS_LKM_VERSION \"$VARIANT_VERSION\"" "$VERSION_HEADER"; then
+              echo "::error::susfs-src/kernel does not carry SUSFS_LKM_VERSION \"$VARIANT_VERSION\"; bump SUSFS_VERSIONS with the pin."
+              grep -rn "SUSFS_LKM_VERSION" susfs-src/kernel --include='*.h' || true
               exit 1
-            }
-            echo "sources carry $VARIANT_VERSION"
+            fi
+            echo "sources carry $VARIANT_VERSION ($VERSION_HEADER)"
           fi
 
       - name: The overlay still fits the tree it is about to be compiled into
@@ -271,17 +275,25 @@ jobs:
           # not create them at all, and control stays with the supercall the module's own tools use.
           # Upstream ships this file CRLF (406 CRLF lines at ba5c6d00), so an exact-line match cannot see
           # it on a Linux runner. Normalising the copy is the only change made to it here.
-          sed -i 's/\r$//' susfs-src/kernel/susfs_main.c
-          grep -qx 'bool susfs_expose_proc = true;' susfs-src/kernel/susfs_main.c || {
+          # The variable moved from susfs_main.c to susfs_main_data.c in the 2.3.x tree split, so
+          # the file that defines it is looked up rather than named.
+          expose_file="$(grep -rl --include='*.c' -F 'bool susfs_expose_proc = true;' susfs-src/kernel | head -n 1 || true)"
+          if [ -z "$expose_file" ]; then
+            echo "::error::upstream moved the expose_proc default; this variant must not ship the control nodes"
+            grep -rn "susfs_expose_proc" susfs-src/kernel --include='*.c' || true
+            exit 1
+          fi
+          sed -i 's/\r$//' "$expose_file"
+          grep -qx 'bool susfs_expose_proc = true;' "$expose_file" || {
             echo "::error::upstream moved the expose_proc default; this variant must not ship the control nodes"
             exit 1
           }
-          sed -i 's/^bool susfs_expose_proc = true;$/bool susfs_expose_proc = false;/' susfs-src/kernel/susfs_main.c
-          grep -qx 'bool susfs_expose_proc = false;' susfs-src/kernel/susfs_main.c || {
+          sed -i 's/^bool susfs_expose_proc = true;$/bool susfs_expose_proc = false;/' "$expose_file"
+          grep -qx 'bool susfs_expose_proc = false;' "$expose_file" || {
             echo "::error::the expose_proc default did not change in the samsung variant"
             exit 1
           }
-          echo "control nodes: expose_proc defaults to false"
+          echo "control nodes: expose_proc defaults to false ($expose_file)"
           # The stat family and the dirent rewrite, from kretprobes on the syscall entries: upstream's own
           # post-processing, no table entry touched.  This variant is the one built for kernels that
           # refuse the table write, so on those the overlay is the only thing that makes these two
@@ -306,7 +318,9 @@ jobs:
           grep -q '^[[:space:]]*susfs_kp_stat_exit();' "$tp/susfs_kstat.c" || {
             echo "::error::susfs_kstat_exit() does not tear the tracepoint overlay down"; exit 1; }
           # This module's Makefile lists its objects, so the new one is named there.
-          sed -i 's/^\([[:space:]]*\)fsnotify_lifetime\.o btf_layout\.o sus_dirent\.o$/\1fsnotify_lifetime.o btf_layout.o sus_dirent.o susfs_kp_stat.o/' "$tp/Makefile"
+          # The objs list gained more files after sus_dirent.o, so the line is matched by its start
+          # and its end rather than by the three names it used to hold.
+          sed -i 's/^\([[:space:]]*\)\(fsnotify_lifetime\.o btf_layout\.o sus_dirent\.o .*\)$/\1\2 susfs_kp_stat.o/' "$tp/Makefile"
           grep -q 'susfs_kp_stat\.o' "$tp/Makefile" || {
             echo "::error::the Makefile does not build susfs_kp_stat.o"; exit 1; }
           echo "kp_stat overlay: in place, post-processing on kretprobes"
