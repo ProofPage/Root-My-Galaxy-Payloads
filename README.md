@@ -67,7 +67,7 @@ KernelSU, KernelSU-Next, BakaSU, FinaSU and KazeSU flavours:
 - KernelSU 3.2.5, 3.3.0, 3.3.1 and 3.3.2
 - KernelSU-Next 3.3.0, 3.4.0, 3.4.2 and 3.5.0
 - BakaSU (ReSukiSU) 1.0.0
-- FinaSU 2.3.1
+- FinaSU 2.3.1 and 2.3.2
 - KazeSU 1.0.2
 
 The CVE-2026-98260 exploit is shared by every entry. The build notes, manifest

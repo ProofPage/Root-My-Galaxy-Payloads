@@ -1497,6 +1497,24 @@
       }
     },
     {
+      "payloadId": "pa3q-S938NKSUEDZL7-cve-2026-98260-finasu232",
+      "displayName": "Galaxy S25 Ultra (Korea) | S938NKSUEDZL7 | CVE-2026-98260 | FinaSU 2.3.2",
+      "models": ["SM-S938N"],
+      "kernelVersions": ["6.6.127-android15-8-p51d15ae-abogkiS938NKSUEDZL7-4k"],
+      "flavor": "finasu",
+      "exploit": {
+        "url": "https://raw.githubusercontent.com/ProofPage/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938NKSUEDZL7/cve-2026-98260-app.so",
+        "size": 4448408,
+        "sha256": "3b1eefcc73431dab4f7b76b79081beedd39a4df8cb44b5b7b8a942b0d542138a"
+      },
+      "kernelsu": {
+        "url": "https://raw.githubusercontent.com/ProofPage/Root-My-Galaxy-Payloads/main/kernelsu/ksud-finasu232-pa3q-S938NKSUEDZL7-kdp",
+        "size": 6292608,
+        "sha256": "51a53df9ebb5d78add303405269635a84cf032ea90724677f921593ae3ad5fac",
+        "version": "2.3.2"
+      }
+    },
+    {
       "payloadId": "pa3q-S938NKSUEDZL7-cve-2026-98260-kaze",
       "displayName": "Galaxy S25 Ultra (Korea) | S938NKSUEDZL7 | CVE-2026-98260 | KazeSU 1.0.2",
       "models": ["SM-S938N"],

@@ -52,7 +52,7 @@ DAEMON = re.compile(r"^ksud(?P<suffix>-next|-rsksu)?-(?P<target>.+?)-kdp$")
 # The version a payload id carries: `pa3q-S938USQSCCZF9-ksu330`, `pa3q-...-ksun340`,
 # `pa3q-...-rsksu420`. The prefix names the flavour the same way the artifact suffix does, which is
 # what lets an id be read back into the pair it serves.
-VERSIONED_ID = re.compile(r"^(?P<prefix>.+?)-(?P<flavour>rsksu|ksun?)(?P<version>\d+)$")
+VERSIONED_ID = re.compile(r"^(?P<prefix>.+?)-(?P<flavour>rsksu|ksun?|finasu|kaze)(?P<version>\d+)$")
 # A build tree's own release rather than a device's: `6.6.127-4k-g46a034eca005-dirty`.
 BUILD_TREE = re.compile(r"-g[0-9a-f]{7,}(-dirty)?$")
 # The version a pair-built daemon carries: `3.4.0 (uapi: 4)`, which is `ksud -V`'s own answer.

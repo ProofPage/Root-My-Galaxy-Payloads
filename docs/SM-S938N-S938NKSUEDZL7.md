@@ -93,6 +93,7 @@ kernel release:
 | BakaSU 1.0.0 | `pa3q-S938NKSUEDZL7-cve-2026-98260-rsksu` | `kernelsu/ksud-rsksu-pa3q-S938NKSUEDZL7-kdp` | 4588344 | `8d54797ffbebd0a37c533a3f71f0c6626bca531e80b83d7ba5deba07073b4768` |
 | FinaSU 2.3.1 | `pa3q-S938NKSUEDZL7-cve-2026-98260-finasu` | `kernelsu/ksud-finasu-pa3q-S938NKSUEDZL7-kdp` | 6284672 | `01da290988020d02bbd8044ca0052167bc9412a056ad57af43963a4ca14a4e31` |
 | KazeSU 1.0.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-kaze` | `kernelsu/ksud-kaze-pa3q-S938NKSUEDZL7-kdp` | 4850256 | `19efd32add76a0282a2f8b395250e7493c414650c3d63e91917e40abb22b474e` |
+| FinaSU 2.3.2 | `pa3q-S938NKSUEDZL7-cve-2026-98260-finasu232` | `kernelsu/ksud-finasu232-pa3q-S938NKSUEDZL7-kdp` | 6292608 | `51a53df9ebb5d78add303405269635a84cf032ea90724677f921593ae3ad5fac` |
 
 FinaSU 2.3.1 is a fresh build from LyraVoid/FinaSU `v2.3.1`
 (`2348cf05`) with `kernelsu/patches/FinaSU-v2.3.1-samsung-kdp-rkp-defex.patch`
@@ -106,6 +107,19 @@ signing certificate (the DER of the v2 signature block of
 `FinaSU_v2.3.1_33499-release.apk`, size 716 bytes), without which the kernel
 does not recognise the installed FinaSU manager, never installs its driver fd,
 and the manager reports "not installed".
+
+FinaSU 2.3.2 is a fresh build from LyraVoid/FinaSU `v2.3.2` (`5ad680c3`) with
+`kernelsu/patches/FinaSU-v2.3.2-samsung-kdp-rkp-defex.patch` applied (the same
+Samsung KDP/RKP/DEFEX delta as the 2.3.1 patch, with the two changes the v2.3.2
+tree needed: the tp_marker include moved above the changed include block, and
+the `__nocfi`/execveat/setresuid-by-table-address hardening kept). The module
+is built with the EDZL7 kernel release header (BTF included, 274 undefined
+symbols audited against the EDZL7 vmlinux, zero missing), the same manager
+certificate arguments as 2.3.1 (`KSU_EXPECTED_SIZE2=0x2cc`,
+`KSU_EXPECTED_HASH2=2d89b50a…`, `KSU_SECOND_SIGNATURE_RELEASE=1`, the v2.3.2
+APK signs with the same release key), and embedded in its ksud (`2.3.2 (uapi: 7)`).
+It is a sibling of the 2.3.1 entry (`pa3q-…-finasu232`, version 2.3.2). Compiled
+and symbol-audited against the EDZL7 vmlinux.
 
 KazeSU 1.0.2 is a fresh build from KazeSU/KazeSU `v1.0.2`
 (`6b9209f5`, a SukiSU Nova-derived tree) with
